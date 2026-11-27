@@ -1,0 +1,186 @@
+# Sakthi Sugars AI Assistant - Intent Patterns & No-Verb Governance Rules
+version: "1.0.0"
+
+# Intent Patterns for Deterministic Mapping
+intent_definitions:
+  CANE_CRUSHING:
+    domain: "cane_crushing"
+    primary_metric: "CANE_CRUSHING"
+    default_table: "dbo.mis_cms_weighment"
+    patterns:
+      - "\\b(cane\\s+)?crush(ing|ed)?\\b"
+      - "\\bweighment\\b"
+      - "\\bnet\\s*weight\\b"
+    requires_period: true
+
+  CANE_SUPPLY:
+    domain: "cane_crushing"
+    primary_metric: "CANE_SUPPLY"
+    default_table: "dbo.mis_cms_weighment"
+    patterns:
+      - "\\b(cane\\s+)?suppl(y|ied|ies)\\b"
+      - "\\bfactory\\s+receipts?\\b"
+      - "\\b(registered|unregistered|broker)\\s+supply\\b"
+    requires_period: true
+
+  YIELD:
+    domain: "plotwise_supply"
+    primary_metric: "AVERAGE_YIELD"
+    default_table: "dbo.MIS_CMS_Plotwise_Supply"
+    patterns:
+      - "\\byield\\b"
+      - "\\btonnes?\\s+per\\s+acre\\b"
+      - "\\bt\\s*/\\s*acre\\b"
+    requires_period: false
+
+  REGISTRATION:
+    domain: "cane_registration"
+    primary_metric: "REGISTERED_EXTENT"
+    default_table: "dbo.MIS_CMS_Registration"
+    patterns:
+      - "\\bregist(er|ered|ration)\\b"
+      - "\\bacreage\\b"
+      - "\\bextent\\b"
+      - "\\bplanted\\s+area\\b"
+    requires_period: false
+
+  BALANCE_AREA:
+    domain: "cane_balance_area"
+    primary_metric: "BALANCE_AREA"
+    default_table: "dbo.MIS_CMS_Registration"
+    patterns:
+      - "\\bbalance\\s+area\\b"
+      - "\\bstanding\\s+crop\\b"
+      - "\\bunharvested\\b"
+      - "\\bbal_extent\\b"
+    requires_period: false
+
+  FARMER_COUNT:
+    domain: "closing_area_and_farmer_stats"
+    primary_metric: "FARMER_COUNT"
+    default_table: "dbo.MIS_CMS_FARMER_COUNT_DATA1"
+    patterns:
+      - "\\bfarmer\\s+count\\b"
+      - "\\bryot\\s+count\\b"
+      - "\\bnumber\\s+of\\s+(farmers|ryots)\\b"
+      - "\\b(farmers|ryots)\\s+in\\s+numbers?\\b"
+      - "\\bhow\\s+many\\s+(farmers|ryots)\\b"
+      - "\\bclosing\\s+farmers\\b"
+      - "\\bclosing\\s+extent\\b"
+    requires_period: false
+
+  RYOTS_DRIP:
+    domain: "cane_registration"
+    primary_metric: "LARGE_RYOTS_WITH_DRIP"
+    default_table: "dbo.MIS_CMS_Registration"
+    patterns:
+      - "\\b(large|small|medium|marginal)\\s+ryots?\\b.*\\bdrips?\\b"
+      - "\\bdrips?\\b.*\\b(large|small|medium|marginal)\\s+ryots?\\b"
+      - "\\bryots?\\b.*\\bdrip\\s+facilit(y|ies)\\b"
+      - "\\bdrip\\s+facilit(y|ies)\\b"
+      - "\\bdrip\\s+irrigat(ion|ed)?\\b"
+      - "\\b(large|small|medium|marginal)\\s+ryots?\\s+in\\s+numbers?\\b"
+      - "\\b(large|small|medium|marginal)\\s+farmers?\\s+in\\s+numbers?\\b"
+      - "\\blarge\\s+ryots?\\b"
+      - "\\blarge\\s+farmers?\\b"
+      - "\\bdrip\\s+facility\\s+at\\s+(their\\s+)?disposal\\b"
+    requires_period: false
+
+  FARMER_HISTORY:
+    domain: "farmer_history"
+    primary_metric: "FARMER_HISTORY"
+    default_table: "dbo.MIS_CMS_Plotwise_Supply"
+    patterns:
+      - "\\b(farmer|ryot)\\s+history\\b"
+      - "\\bplot\\s+history\\b"
+      - "\\bsupply\\s+history\\b"
+    requires_farmer_id: true
+
+  RAINFALL:
+    domain: "rainfall_weather"
+    primary_metric: "RAINFALL"
+    default_table: "dbo.MIS_Rainfall_data"
+    patterns:
+      - "\\brain(fall)?\\b"
+      - "\\bprecipitation\\b"
+    requires_period: false
+
+  SUGAR_RECOVERY_RATE:
+    domain: "historical_sugar_recovery_rate"
+    primary_metric: "SUGAR_RECOVERY_RATE"
+    default_table: "Knowledge_Base"
+    patterns:
+      - "\\brecovery\\s+rate\\b"
+      - "\\bsugar\\s+recovery\\b"
+      - "\\brecovery\\s*%\\b"
+    requires_period: false
+
+  TARGET_ACHIEVEMENT:
+    domain: "target_vs_achievement"
+    primary_metric: "TARGET_ACHIEVEMENT"
+    default_table: "dbo.MIS_CMS_Target_data"
+    patterns:
+      - "\\btarget\\s+vs\\s+achieve(ment)?\\b"
+      - "\\btarget\\s+achievement\\b"
+    requires_period: false
+
+# No-Verb Queries Pattern Configuration
+# Questions where user inputs metric + dimension + period directly without verbs
+no_verb_rules:
+  - pattern: "^cane\\s+crushing\\s+(\\d{4})$"
+    intent: "CANE_CRUSHING"
+    metric: "CANE_CRUSHING"
+    action: "RETRIEVE"
+    normalized_template: "Show total cane crushing for {year}"
+
+  - pattern: "^(\\d{4})\\s+division\\s+wise\\s+yield$"
+    intent: "YIELD"
+    metric: "AVERAGE_YIELD"
+    action: "RETRIEVE"
+    dimensions: ["DIVISION"]
+    normalized_template: "Show average yield grouped by division for {year}"
+
+  - pattern: "^farmer\\s+count\\s+(\\d{4})$"
+    intent: "FARMER_COUNT"
+    metric: "FARMER_COUNT"
+    action: "RETRIEVE"
+    normalized_template: "Show farmer count for {year}"
+
+  - pattern: "^rainfall\\s+by\\s+division$"
+    intent: "RAINFALL"
+    metric: "RAINFALL"
+    action: "RETRIEVE"
+    dimensions: ["DIVISION"]
+    normalized_template: "Show total rainfall grouped by division"
+
+  - pattern: "^registration\\s+for\\s+selected\\s+period$"
+    intent: "REGISTRATION"
+    metric: "REGISTERED_EXTENT"
+    action: "RETRIEVE"
+    normalized_template: "Show cane registration extent for the selected period"
+
+# Ambiguity Detection Rules
+# Triggers AMBIGUOUS when critical parameter is missing and no default exists
+ambiguity_rules:
+  - metric: "AVERAGE_YIELD"
+    strict_patterns:
+      - "^show\\s+yield$"
+      - "^yield$"
+      - "^what\\s+is\\s+the\\s+yield$"
+    reason: "season"
+    clarification_question: "Which season or grouping (e.g. division, variety, or unit) would you like to analyze for yield?"
+
+  - metric: "FARMER_HISTORY"
+    patterns:
+      - "\\b(farmer|plot)\\s+history\\b"
+    requires_entity: "farmer_no"
+    reason: "farmer_identifier"
+    clarification_question: "Please provide the farmer number (Ryot No) or farmer name to view their history."
+
+  - metric: "CANE_CRUSHING"
+    strict_patterns:
+      - "^show\\s+year[\\s-]wise\\s+cane\\s+crushing\\.?$"
+      - "^year[\\s-]wise\\s+cane\\s+crushing\\.?$"
+      - "^what\\s+is\\s+year[\\s-]wise\\s+cane\\s+crushing\\.?$"
+    reason: "period"
+    clarification_question: "Which period would you like to analyse: all available years (2023 to 2026), the last five years, or a specific year range?"

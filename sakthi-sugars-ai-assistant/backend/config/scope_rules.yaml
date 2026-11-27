@@ -1,0 +1,79 @@
+# Sakthi Sugars AI Assistant - Pre-LLM Scope Detection & Governance Rules
+version: "1.0.0"
+
+# Out-of-Domain Classification
+out_of_domain:
+  patterns:
+    # General knowledge / Geography
+    - "\\bcapital\\s+of\\s+[a-zA-Z]+"
+    - "\\bprime\\s+minister\\b"
+    - "\\bchief\\s+minister\\b|\\bcm\\s+of\\b"
+    - "\\bpresident\\s+of\\b"
+    - "\\bwho\\s+is\\s+(the\\s+)?(president|prime\\s+minister|cm|governor|king|queen|actor|celebrity)\\b"
+    - "\\bwho\\s+is\\s+[a-zA-Z0-9_\\s]+\\b(actor|actress|politician|singer|cricketer|player|minister)\\b"
+    - "\\bwhat\\s+is\\s+(the\\s+)?(capital|currency|population|height|distance)\\s+of\\b"
+    # General computing / Programming
+    - "\\bwhat\\s+is\\s+(python|java|javascript|c\\+\\+|golang|rust|html|css|sql\\s+injection|react|vue)\\b"
+    - "\\bhow\\s+to\\s+(code|program|write\\s+a\\s+function|install|setup\\s+linux)\\b"
+    - "\\bwrite\\s+(a\\s+)?(code|script|program|poem|essay|story|song|joke)\\b"
+    # General chit-chat / Entertainment / Sports / Weather outside Sakthi Sugars
+    - "\\btell\\s+me\\s+a\\s+(joke|story|riddle)\\b"
+    - "\\bweather\\s+(today|in\\s+(chennai|delhi|mumbai|bangalore|london|new\\s+york|tokyo|paris))\\b"
+    - "\\bwho\\s+won\\s+(the\\s+)?(match|ipl|world\\s+cup|election)\\b"
+    - "\\bcricket\\s+score\\b|\\bfootball\\s+score\\b"
+    - "\\b(dhoni|ms\\s+dhoni|virat|kohli|sachin|rohit\\s+sharma|messi|ronaldo)\\b"
+    - "\\bmeaning\\s+of\\s+life\\b"
+  controlled_response: "This assistant is designed to answer questions related to Sakthi Sugars business and cane-management data. The requested  data scope is not supported"
+
+# Unsupported Business Classification (Sakthi internal operations that are NOT in MIS / Cane DB)
+unsupported_business:
+  patterns:
+    # HR / Payroll / Employee salaries
+    - "\\b(employee|staff|worker|labour|labor|officer|manager|director)\\s+(salary|salaries|wage|wages|payroll|pay\\s+slip|ctc|compensation)\\b"
+    - "\\b(salary|payroll|ctc|compensation)\\s+of\\b"
+    - "\\bshow\\s+(employee|staff)\\s+salary\\b"
+    - "\\b(hr|employee|staff)\\s+(attendance|leave|leaves|holidays|shift\\s+timing|appraisal|promotion)\\b"
+    - "\\bshow\\s+hr\\s+attendance\\b"
+    # Financial banking / Customer personal bank balances
+    - "\\b(bank|account)\\s+balance\\b"
+    - "\\b(bank\\s+account|account\\s+number)\\b"
+    - "\\bshow\\s+(customer|farmer|client)\\s+bank\\s+balance\\b"
+    - "\\bcredit\\s+card\\b|\\bdebit\\s+card\\b|\\bpin\\s+number\\b|\\bbank\\s+statement\\b"
+    # Legal / Personal / Litigation
+    - "\\bpersonal\\s+phone\\s+number\\b|\\bhome\\s+address\\b|\\baadhaar\\b|\\bpan\\s+card\\b"
+    - "\\bcourt\\s+case\\b|\\blitigation\\b|\\blegal\\s+dispute\\b"
+  controlled_response: "This assistant is designed to answer questions related to Sakthi Sugars business and cane-management data. The requested  data scope is not supported"
+
+# Supported Business Domains
+supported_domains:
+  - cane_crushing
+  - cane_supply
+  - plotwise_supply
+  - cane_registration
+  - cane_balance_area
+  - closing_area_and_farmer_stats
+  - farmer_history
+  - ryots_drip_classification
+  - plot_disposal_loss
+  - transport_logistics
+  - mechanized_harvesting
+  - target_vs_achievement
+  - rainfall_weather
+  - historical_sugar_recovery_rate
+  - plant_ratoon_analysis
+  - variety_analysis
+  - setts_supply
+  - cane_diversion
+  - cane_age_analysis
+  - calendar_seasons_master
+  - enterprise_structure_and_metadata
+
+# Default Response for NO_DATA
+no_data_template: >-
+  {domain_label} data for {requested_period} is not available in the current database.
+  Data is available only from {min_year} to {max_year}.
+
+# Default Response for AMBIGUOUS Queries
+ambiguous_template: >-
+  Your request for {intent_label} requires additional details.
+  Please specify {missing_context}.

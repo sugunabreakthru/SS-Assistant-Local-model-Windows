@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Verification Document - Preview</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+  h1 { color: #38bdf8; font-size: 22px; margin-bottom: 4px; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 16px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tab-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .table-box { background: #1e293b; border-radius: 8px; overflow: auto; border: 1px solid #334155; max-height: 82vh; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+  th { background: #090d16; color: #f1f5f9; padding: 10px 12px; font-weight: 600; border-bottom: 2px solid #334155; position: sticky; top: 0; z-index: 10; white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid #334155; vertical-align: top; }
+  tr:hover td { background: #243248; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 9999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+  .badge-success { background: #065f46; color: #6ee7b7; border: 1px solid #059669; }
+  .badge-failed, .badge-error { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
+  .badge-clarif { background: #78350f; color: #fde68a; border: 1px solid #d97706; }
+  .sql-code { font-family: Consolas, monospace; font-size: 11.5px; background: #090d16; padding: 7px 10px; border-radius: 5px; border: 1px solid #334155; white-space: pre-wrap; word-break: break-word; color: #7dd3fc; max-width: 550px; }
+  .latency { font-family: Consolas, monospace; color: #fcd34d; font-size: 12px; white-space: nowrap; }
+  .q-cell { min-width: 250px; max-width: 320px; font-weight: 500; }
+  .num-cell { text-align: center; color: #64748b; font-weight: bold; }
+</style>
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.sheet-div').forEach(d => d.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).style.display = 'block';
+  document.getElementById('btn-' + name).classList.add('active');
+}
+</script>
+</head>
+<body>
+<h1>Sakthi Sugars AI Assistant — Verification Document Preview</h1>
+<div class='sub'>Displaying sheets from: <code>C:\Users\abcom\Desktop\SS-Groq-API\verification document.xlsx</code> | <a href='javascript:location.reload()' style='color:#38bdf8;'>Reload Data</a></div>
+<div class='tabs'>
+<button id='btn-User Questions' class='tab-btn active' onclick='switchTab("User Questions")'>Sheet User Questions</button>
+<button id='btn-Q1' class='tab-btn' onclick='switchTab("Q1")'>Sheet Q1</button>
+<button id='btn-Q2' class='tab-btn' onclick='switchTab("Q2")'>Sheet Q2</button>
+</div>
+<div id='tab-User Questions' class='sheet-div table-box' style='display:block;'>
+<table><thead><tr>
+<th>#</th>
+<th>Questions</th>
+<th>system generated query</th>
+<th>system generated answer</th>
+<th>actual query</th>
+<th>status</th>
+<th>latency</th>
+<th>Time Asked</th>
+<th>Remarks</th>
+<th>Process Latency Breakdown</th>
+</tr></thead><tbody>
+<tr>
+<td class='num-cell'>1</td>
+<td class='q-cell'>TEST_VERIFICATION_QUESTION_CHECK</td>
+<td><div class='sql-code'>SELECT 1 AS test_val;</div></td>
+<td><div class='sql-code'>This is a test answer for verification check.</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>1.23s (1234ms)</td>
+<td>2026-11-23 16:45:00</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:45:00 | Completed: 2026-11-23 16:41:38</td>
+<td>Total: 1.23s (1234ms)
+SQL Generation: 0.50s (500ms)
+SQL Execution: 0.30s (300ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>2</td>
+<td class='q-cell'>Give the CANE Supplied for crushing - Registered and Un-registered for the Year ending 2026</td>
+<td><div class='sql-code'>SELECT W.Location_cd AS Unit, W.division, W.section, SUM(W.NetWeight) AS TotalCaneCrushingTonnes
+FROM dbo.mis_cms_weighment W
+WHERE W.wgt_season IN (SELECT wgt_season FROM dbo.mis_cms_weighment WHERE YEAR(WeighmentDate) = 2026 OR MONTH(WeighmentDate) &gt;= 4 AND YEAR(WeighmentDate) = 2025)
+GROUP BY W.Location_cd, W.division, W.section ORDER BY W.Location_cd, TotalCaneCrushingTonnes DESC;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+For the year ending 2026, Sakthi Sugars processed a total of 3,462,041.03 tonnes of cane across its units, with SNR contributing the highest volume at 210,954.45 tonnes while SGA recorded zero supply. The top five units collectively accounted for 500,679.74 tonnes, representing 14.46% of the
+
+**Data Summary**
+
+| Unit | division | section | TotalCaneCrushingTonnes |
+| --- | --- | --- | --- |
+| MOD | UR - DIVISION | DHALAVAIPETTAI - DIRECT | 91,587.92 |
+| MOD | UR - DIVISION | VELANKUTTAI | 43,266.53 |
+| MOD | UR - DIVISION | PERUNTHALAIYUR | 41,553.15 |
+| MOD | ERODE | ELAVAMALAI | 31,956.10 |
+| MOD | MODAKURICHI | MODAKURICHI | 31,910.40 |
+| MOD | MODAKURICHI | ALATHUPALAYAM | 29,917.45 |
+| MOD | GANAPATHYPALAYAM | ENJAMPALLI | 29,196.60 |
+| MOD | CHENNIMALAI | PASUVAPATTI | 29,155.35 |
+| MOD | UR - DIVISION | SURIYAAMPALAYAM | 26,365.13 |
+| MOD | UR - DIVISION | KATTU VALASU | 25,735.97 |
+| MOD | ERODE | THINDAL | 25,152.72 |
+| MOD | UR - DIVISION | DHALAVAIPETTAI - DIRECT - 2 | 24,022.58 |
+| MOD | MODAKURICHI | ELUMATHUR | 23,558.22 |
+| MOD | AVALPOONDURAI | THIRUMANGALAM | 22,833.35 |
+| MOD | AVALPOONDURAI | VELANKATTUVALASU | 22,554.40 |
+| MOD | CHENNIMALAI | EKKATTAMPALAYAM | 20,299.29 |
+| MOD | GANAPATHYPALAYAM | PUNJAI KALAMANGALAM | 20,278.04 |
+| MOD | ERODE | KASPAPETTAI | 20,039.31 |
+| MOD | AVALPOONDURAI | POONDURAISEMUR | 16,920.06 |
+| MOD | UR - DIVISION | DHALAVAIPETTAI | 16,513.37 |
+| MOD | UR - DIVISION | KANNADI PUDUR | 16,100.22 |
+| MOD | ERODE | VELLODE | 15,516.39 |
+| MOD | AVALPOONDURAI | AVALPOONDURAI | 15,266.58 |
+| MOD | ARACHALUR NORTH | 24 VELAMPALAYAM | 14,971.74 |
+| MOD | GANAPATHYPALAYAM | KANNUDAIYAMPALAYAM | 14,813.89 |
+| MOD | ARACHALUR NORTH | ANUMANPALLI | 14,173.88 |
+| MOD | CHENNIMALAI | PARANCHERVALI | 13,866.61 |
+| MOD | MOLAPALAYAM | VILAKETHI | 13,300.06 |
+| MOD | ERODE | KAUNDACHIPALAYAM | 12,502.53 |
+| MOD | MODAKURICHI | N.UTHUKKULI | 12,426.93 |
+| MOD | ARACHALUR NORTH | VADUGAPATTI | 10,840.33 |
+| MOD | ARACHALUR SOUTH | NATHAKADAIYUR | 10,323.12 |
+| MOD | MOLAPALAYAM | KANDASAMY PALAYAM | 8,529.99 |
+| MOD | MOLAPALAYAM | MOLAPALAYAM | 7,804.32 |
+| MOD | ARACHALUR SOUTH | ODANILAI | 7,759.49 |
+| MOD | MOLAPALAYAM | VILANKATTU VALASU | 7,451.94 |
+| MOD | ARACHALUR SOUTH | ARACHALUR | 6,578.13 |
+| MOD | UR - DIVISION | SIRUVALUR | 5,951.22 |
+| MOD | UR - DIVISION | ELLAPALAYAM | 5,553.22 |
+| MOD | CHENNIMALAI | NATHAKADAIYUR | 5,540.69 |
+| MOD | ARACHALUR NORTH | ARACHALUR | 3,200.50 |
+| MOD | ARACHALUR NORTH | ODANILAI | 3,061.18 |
+| MOD | SSL-U1 | CHITTAR | 2,730.70 |
+| MOD | SSL-U2 | SIVAGANGAI | 2,054.91 |
+| MOD | SSL-U1 | AMMAPET | 2,025.72 |
+| MOD | MOLAPALAYAM | CHATHRAKATTUVALASU | 2,016.71 |
+| MOD | UR - DIVISION | ANANTHAMPALAYAM | 1,765.89 |
+| MOD | SSL-U1 | KANJIKOIL | 1,233.70 |
+| MOD | SSL-U1 | ANTHIYUR | 1,181.11 |
+| MOD | SSL-U1 | BHAVANI | 1,056.43 |
+| **Total** | - | - | **3,462,041.03** |
+
+*(Showing first 50 of 215 total records. The complete dataset with all 215 records is viewable, searchable, and exportable in the Interactive Data Table below.)*</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>40.86s (40858ms)</td>
+<td>2026-11-23 16:43:18</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:43:18 | Completed: 2026-11-23 16:43:59</td>
+<td>Total: 40.86s (40858ms)
+Understanding: 0.02s (16ms)
+Schema &amp; KB: 1.86s (1865ms)
+SQL Generation: 21.01s (21007ms)
+SQL Validation: 0.05s (49ms)
+SQL Execution: 1.85s (1851ms)
+Answer Generation: 15.19s (15190ms)
+Visualization: 0.00s (0ms)
+History Save: 0.00s (0ms)
+Title Generation: 0.01s (11ms)
+Governance: 0.80s (799ms)
+Llm Tokens Generated: 0.10s (96ms)
+Llm Tokens Per Sec: 0.01s (6ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>3</td>
+<td class='q-cell'>Give the split up of  in Nos.Small- Medium-Large Ryots - Cane extent and Cane Supplied - with the average Yield.-</td>
+<td><div class='sql-code'>WITH RyotExtent AS (
+    SELECT 
+        R.RyotM_UID, 
+        SUM(R.Extent) AS TotalExtent,
+        MAX(CASE WHEN R.Dripflag = 1 THEN 1 ELSE 0 END) AS HasDrip
+    FROM dbo.MIS_CMS_Registration R
+    WHERE R.season = (SELECT MAX(season) FROM dbo.MIS_CMS_Registration)
+    GROUP BY R.RyotM_UID
+)
+SELECT 
+    CASE 
+        WHEN TotalExtent &gt; 5.0 AND HasDrip = 1 THEN &#x27;Large Ryots With Drip&#x27;
+        ELSE NULL 
+    END AS HoldingCategory,
+    COUNT(RyotM_UID) AS FarmerCount,
+    ROUND(SUM(TotalExtent), 2) AS TotalExtentAcres
+FROM RyotExtent
+WHERE TotalExtent &gt; 5.0 AND HasDrip = 1
+GROUP BY 
+    CASE 
+        WHEN TotalExtent &gt; 5.0 AND HasDrip = 1 THEN &#x27;Large Ryots With Drip&#x27;
+        ELSE NULL 
+    END;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+**Holding Category**: Large Ryots With Drip, **Farmer Count**: 824, **Total Extent Acres**: 6,165.98.
+
+**Data Summary**
+
+| Holding Category | Farmer Count | Total Extent Acres |
+| --- | --- | --- |
+| Large Ryots With Drip | 824 | 6165.98 |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>53.93s (53931ms)</td>
+<td>2026-11-23 16:44:17</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:44:17 | Completed: 2026-11-23 16:45:11</td>
+<td>Total: 53.93s (53931ms)
+Understanding: 0.00s (3ms)
+Schema &amp; KB: 0.00s (2ms)
+SQL Generation: 53.56s (53564ms)
+SQL Validation: 0.01s (9ms)
+SQL Execution: 0.26s (260ms)
+Answer Generation: 0.00s (0ms)
+Visualization: 0.00s (0ms)
+History Save: 0.00s (0ms)
+Governance: 0.03s (29ms)
+Llm Tokens Generated: 0.23s (233ms)
+Llm Tokens Per Sec: 0.00s (4ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>4</td>
+<td class='q-cell'>Give a Variety - Age- Yield Slab  for the FY - 3 units separately.</td>
+<td><div class='sql-code'>WITH PlotYields AS (
+    SELECT 
+        P.Location_cd AS Unit,
+        P.VarietyName AS Variety,
+        CASE 
+            WHEN MONTH(P.Reg_Month) &gt;= 4 THEN CAST(YEAR(P.Reg_Month) AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) + 1 AS VARCHAR(4))
+            ELSE CAST(YEAR(P.Reg_Month) - 1 AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) AS VARCHAR(4))
+        END AS FinancialYear,
+        ROUND(SUM(P.Crushed_Qty) / NULLIF(SUM(P.Extent), 0), 2) AS AvgYieldTonnesPerAcre,
+        SUM(P.Crushed_Qty) AS TotalCrushedQty,
+        SUM(P.Extent) AS TotalExtentAcres
+    FROM dbo.MIS_CMS_Plotwise_Supply P
+    WHERE P.Location_cd IN (&#x27;SNR&#x27;, &#x27;SGA&#x27;, &#x27;MOD&#x27;)
+      AND (P.PlotOverDate = &#x27;1900-01-01&#x27; OR P.PlotOverDate IS NULL OR P.PlotOverDate &gt; CAST(GETDATE() AS DATE))
+    GROUP BY P.Location_cd, P.VarietyName, 
+             CASE 
+                WHEN MONTH(P.Reg_Month) &gt;= 4 THEN CAST(YEAR(P.Reg_Month) AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) + 1 AS VARCHAR(4))
+                ELSE CAST(YEAR(P.Reg_Month) - 1 AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) AS VARCHAR(4))
+             END
+)
+SELECT 
+    FinancialYear,
+    Unit,
+    Variety,
+    AvgYieldTonnesPerAcre,
+    TotalCrushedQty,
+    TotalExtentAcres
+FROM PlotYields
+ORDER BY FinancialYear DESC, Unit, Variety;</div></td>
+<td><div class='sql-code'>I encountered an error retrieving data from the SQL Server database: SQL execution failed: (pyodbc.ProgrammingError) (&#x27;42S22&#x27;, &quot;[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name &#x27;Reg_Month&#x27;. (207)&quot;)
+[SQL: WITH PlotYields AS (
+    SELECT 
+        P.Location_cd AS Unit,
+        P.VarietyName AS Variety,
+        CASE 
+            WHEN MONTH(P.Reg_Month) &gt;= 4 THEN CAST(YEAR(P.Reg_Month) AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) + 1 AS VARCHAR(4))
+            ELSE CAST(YEAR(P.Reg_Month) - 1 AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) AS VARCHAR(4))
+        END AS FinancialYear,
+        ROUND(SUM(P.Crushed_Qty) / NULLIF(SUM(P.Extent), 0), 2) AS AvgYieldTonnesPerAcre,
+        SUM(P.Crushed_Qty) AS TotalCrushedQty,
+        SUM(P.Extent) AS TotalExtentAcres
+    FROM dbo.MIS_CMS_Plotwise_Supply P
+    WHERE P.Location_cd IN (&#x27;SNR&#x27;, &#x27;SGA&#x27;, &#x27;MOD&#x27;)
+      AND (P.PlotOverDate = &#x27;1900-01-01&#x27; OR P.PlotOverDate IS NULL OR P.PlotOverDate &gt; CAST(GETDATE() AS DATE))
+    GROUP BY P.Location_cd, P.VarietyName, 
+             CASE 
+                WHEN MONTH(P.Reg_Month) &gt;= 4 THEN CAST(YEAR(P.Reg_Month) AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) + 1 AS VARCHAR(4))
+                ELSE CAST(YEAR(P.Reg_Month) - 1 AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) AS VARCHAR(4))
+             END
+)
+SELECT 
+    FinancialYear,
+    Unit,
+    Variety,
+    AvgYieldTonnesPerAcre,
+    TotalCrushedQty,
+    TotalExtentAcres
+FROM PlotYields
+ORDER BY FinancialYear DESC, Unit, Variety;]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+**Generated SQL Query for Reference:**
+```sql
+WITH PlotYields AS (
+    SELECT 
+        P.Location_cd AS Unit,
+        P.VarietyName AS Variety,
+        CASE 
+            WHEN MONTH(P.Reg_Month) &gt;= 4 THEN CAST(YEAR(P.Reg_Month) AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) + 1 AS VARCHAR(4))
+            ELSE CAST(YEAR(P.Reg_Month) - 1 AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) AS VARCHAR(4))
+        END AS FinancialYear,
+        ROUND(SUM(P.Crushed_Qty) / NULLIF(SUM(P.Extent), 0), 2) AS AvgYieldTonnesPerAcre,
+        SUM(P.Crushed_Qty) AS TotalCrushedQty,
+        SUM(P.Extent) AS TotalExtentAcres
+    FROM dbo.MIS_CMS_Plotwise_Supply P
+    WHERE P.Location_cd IN (&#x27;SNR&#x27;, &#x27;SGA&#x27;, &#x27;MOD&#x27;)
+      AND (P.PlotOverDate = &#x27;1900-01-01&#x27; OR P.PlotOverDate IS NULL OR P.PlotOverDate &gt; CAST(GETDATE() AS DATE))
+    GROUP BY P.Location_cd, P.VarietyName, 
+             CASE 
+                WHEN MONTH(P.Reg_Month) &gt;= 4 THEN CAST(YEAR(P.Reg_Month) AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) + 1 AS VARCHAR(4))
+                ELSE CAST(YEAR(P.Reg_Month) - 1 AS VARCHAR(4)) + &#x27;-&#x27; + CAST(YEAR(P.Reg_Month) AS VARCHAR(4))
+             END
+)
+SELECT 
+    FinancialYear,
+    Unit,
+    Variety,
+    AvgYieldTonnesPerAcre,
+    TotalCrushedQty,
+    TotalExtentAcres
+FROM PlotYields
+ORDER BY FinancialYear DESC, Unit, Variety;
+```</div></td>
+<td></td>
+<td><span class='badge badge-failed'>execution_failed</span></td>
+<td class='latency'>85.67s (85666ms)</td>
+<td>2026-11-23 16:49:45</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:49:45 | Completed: 2026-11-23 16:51:11</td>
+<td>Total: 85.67s (85666ms)
+Understanding: 0.00s (0ms)
+Schema &amp; KB: 0.00s (0ms)
+SQL Generation: 84.76s (84763ms)
+SQL Validation: 0.01s (15ms)
+SQL Execution: 0.81s (814ms)
+Governance: 0.02s (18ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>5</td>
+<td class='q-cell'>Get me the Balance area of cane for the day .</td>
+<td><div class='sql-code'>SELECT 
+    ROUND(SUM(R.Extent), 2) AS BalanceAreaAcres
+FROM dbo.MIS_CMS_Registration R
+WHERE (R.PlotOverDate = &#x27;1900-01-01&#x27; OR R.PlotOverDate IS NULL OR CAST(R.PlotOverDate AS DATE) &gt; CAST(GETDATE() AS DATE));</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The **Balance Area Acres** was **38,122.43 Acres**.
+
+**Data Summary**
+
+| Metric | Value |
+|---|---:|
+| **Balance Area Acres** | **38,122.43 Acres** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>0.19s (189ms)</td>
+<td>2026-11-23 16:51:31</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:51:31 | Completed: 2026-11-23 16:51:31</td>
+<td>Total: 0.19s (189ms)
+Understanding: 0.01s (15ms)
+Schema &amp; KB: 0.00s (0ms)
+SQL Generation: 0.00s (0ms)
+SQL Validation: 0.00s (0ms)
+SQL Execution: 0.12s (117ms)
+Answer Generation: 0.00s (0ms)
+Visualization: 0.00s (1ms)
+History Save: 0.00s (0ms)
+Title Generation: 0.00s (1ms)
+Governance: 0.01s (5ms)
+Llm Tokens Generated: 0.42s (416ms)
+Llm Tokens Per Sec: 0.01s (5ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>6</td>
+<td class='q-cell'>Get me the age of CANE - slabs in the Balance area of cane ,for the day.</td>
+<td><div class='sql-code'>SELECT 
+    Location_cd AS Unit,
+    Season,
+    ROUND(SUM(CASE WHEN PlotOverDate = &#x27;1900-01-01&#x27; OR PlotOverDate IS NULL OR PlotOverDate &gt; CAST(GETDATE() AS DATE) THEN Extent ELSE 0 END), 2) AS BalanceAreaAcres
+FROM dbo.MIS_CMS_Registration R
+GROUP BY Location_cd, Season
+ORDER BY Season DESC, Location_cd;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The total balance area for cane slabs across all units stands at 38,122.43 acres, with Sakthinagar (SNR) holding the largest share of 18,550.66 acres representing 48.66% of the total. Modakurichi (MOD) currently reports a balance area of 0.00 acres for the 2026 season, while the top five units collectively account
+
+**Data Summary**
+
+| Unit | Season | BalanceAreaAcres |
+| --- | --- | --- |
+| MOD | 2026 | 6,983.04 |
+| SGA | 2026 | 11,545.38 |
+| SNR | 2026 | 18,550.66 |
+| MOD | 2025 | 32.28 |
+| SGA | 2025 | 92.20 |
+| SNR | 2025 | 893.47 |
+| MOD | 2024 | 0.00 |
+| SGA | 2024 | 13.75 |
+| SNR | 2024 | 3.77 |
+| MOD | 2023 | 2.80 |
+| SGA | 2023 | 0.00 |
+| SNR | 2023 | 5.08 |
+| MOD | 2022 | 0.00 |
+| SGA | 2022 | 0.00 |
+| SNR | 2022 | 0.00 |
+| MOD | 2017 | 0.00 |
+| **Total** | - | **38,122.43** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>44.75s (44746ms)</td>
+<td>2026-11-23 16:51:44</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:51:44 | Completed: 2026-11-23 16:52:29</td>
+<td>Total: 44.75s (44746ms)
+Understanding: 0.00s (3ms)
+Schema &amp; KB: 0.00s (0ms)
+SQL Generation: 28.59s (28587ms)
+SQL Validation: 0.00s (0ms)
+SQL Execution: 0.38s (382ms)
+Answer Generation: 15.72s (15718ms)
+Visualization: 0.00s (3ms)
+History Save: 0.00s (0ms)
+Title Generation: 0.00s (2ms)
+Governance: 0.01s (12ms)
+Llm Tokens Generated: 0.10s (96ms)
+Llm Tokens Per Sec: 0.01s (6ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>7</td>
+<td class='q-cell'>Get me the Large Ryots in Numbers , who have Drip facility at their disposal</td>
+<td><div class='sql-code'>SELECT COUNT(*) AS LargeRyotsWithDrip
+FROM (
+    SELECT R.RyotM_UID, SUM(R.Extent) AS TotalExtent
+    FROM dbo.MIS_CMS_Registration R
+    WHERE R.Dripflag = 1 AND R.season = (SELECT MAX(season) FROM dbo.MIS_CMS_Registration)
+    GROUP BY R.RyotM_UID
+    HAVING SUM(R.Extent) &gt; 5
+) AS Sub;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The **Large Ryots With Drip** was **567 Ryots**.
+
+**Data Summary**
+
+| Metric | Value |
+|---|---:|
+| **Large Ryots With Drip** | **567 Ryots** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>0.28s (285ms)</td>
+<td>2026-11-23 16:57:26</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:57:26 | Completed: 2026-11-23 16:57:26</td>
+<td>Total: 0.28s (285ms)
+Understanding: 0.00s (1ms)
+Schema &amp; KB: 0.00s (2ms)
+SQL Generation: 0.00s (0ms)
+SQL Validation: 0.01s (5ms)
+SQL Execution: 0.18s (183ms)
+Answer Generation: 0.00s (0ms)
+Visualization: 0.00s (0ms)
+History Save: 0.00s (0ms)
+Governance: 0.02s (24ms)
+Llm Tokens Generated: 0.10s (96ms)
+Llm Tokens Per Sec: 0.01s (6ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>8</td>
+<td class='q-cell'>Get me the Small Ryots in Numbers , who do not have drips in their fields for irrigation</td>
+<td><div class='sql-code'>SELECT COUNT(*) AS SmallRyotsWithDrip
+FROM (
+    SELECT R.RyotM_UID, SUM(R.Extent) AS TotalExtent
+    FROM dbo.MIS_CMS_Registration R
+    WHERE R.Dripflag = 1 AND R.season = (SELECT MAX(season) FROM dbo.MIS_CMS_Registration)
+    GROUP BY R.RyotM_UID
+    HAVING SUM(R.Extent) &lt; 2.5
+) AS Sub;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The **Small Ryots With Drip** was **3,670 Ryots**.
+
+**Data Summary**
+
+| Metric | Value |
+|---|---:|
+| **Small Ryots With Drip** | **3,670 Ryots** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>0.30s (303ms)</td>
+<td>2026-11-23 16:57:40</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:57:40 | Completed: 2026-11-23 16:57:40</td>
+<td>Total: 0.30s (303ms)
+Understanding: 0.00s (2ms)
+Schema &amp; KB: 0.00s (0ms)
+SQL Generation: 0.00s (0ms)
+SQL Validation: 0.01s (8ms)
+SQL Execution: 0.20s (203ms)
+Answer Generation: 0.00s (0ms)
+Visualization: 0.00s (0ms)
+History Save: 0.00s (0ms)
+Governance: 0.04s (40ms)
+Llm Tokens Generated: 0.10s (96ms)
+Llm Tokens Per Sec: 0.01s (6ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>9</td>
+<td class='q-cell'>Get me a figure of the current season , in numbers fields facilitating / prefered -Mechanised harvesting</td>
+<td><div class='sql-code'>SELECT P.Season AS Season, COUNT(DISTINCT P.FarmerNo) AS TotalFarmers, SUM(P.Crushed_Qty) AS TotalCaneSuppliedTonnes, ROUND(SUM(P.Crushed_Qty) / NULLIF(SUM(P.Extent), 0), 2) AS AvgYieldPerAcre
+FROM dbo.MIS_CMS_Plotwise_Supply P
+WHERE P.Harvester_flag = &#x27;H&#x27;
+GROUP BY P.Season
+ORDER BY P.Season DESC;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The current season (2026) demonstrates robust mechanized harvesting facilitation with 3,874 farmers supplying 280,869.02 tonnes of cane, representing the highest participation and volume across all recorded seasons. While average yield per acre for this period stands at 27.46 tonnes, it remains below the peak seasonal yield of 34.94 tonnes observed in 2022 despite significantly higher operational scale
+
+**Data Summary**
+
+| Season | TotalFarmers | TotalCaneSuppliedTonnes | AvgYieldPerAcre |
+| --- | --- | --- | --- |
+| 2026 | 3,874 | 280,869.02 | 27.46 |
+| 2024 | 2,720 | 198,431.58 | 26.89 |
+| 2023 | 2,643 | 205,388.76 | 28.16 |
+| 2022 | 102 | 8,078.35 | 34.94 |
+| **Total** | **9,339** | **692,767.70** | **29.36** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>51.60s (51601ms)</td>
+<td>2026-11-23 16:57:52</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-23 16:57:52 | Completed: 2026-11-23 16:58:43</td>
+<td>Total: 51.60s (51601ms)
+Understanding: 0.00s (2ms)
+Schema &amp; KB: 0.01s (15ms)
+SQL Generation: 22.88s (22880ms)
+SQL Validation: 0.00s (0ms)
+SQL Execution: 0.15s (148ms)
+Answer Generation: 28.45s (28453ms)
+Visualization: 0.00s (0ms)
+History Save: 0.00s (0ms)
+Governance: 0.03s (28ms)
+Llm Tokens Generated: 0.10s (96ms)
+Llm Tokens Per Sec: 0.00s (3ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>10</td>
+<td class='q-cell'>hi</td>
+<td style='color:#64748b; font-style:italic;'>N/A</td>
+<td><div class='sql-code'>Hello! I am the Sakthi Sugars AI Assistant. I can help you analyze Sakthi Sugars business data including cane crushing, weighment records, plotwise cane supply, farmer history, standing crop balance area, active farmer counts, and seasonal reports. How can I assist you today?</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>0.06s (56ms)</td>
+<td>2026-11-27 10:07:23</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-27 10:07:23 | Completed: 2026-11-27 10:07:24</td>
+<td>Total: 0.06s (56ms)
+Title Generation: 0.01s (6ms)
+Governance: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>11</td>
+<td class='q-cell'>tell me about sakthi sugars</td>
+<td style='color:#64748b; font-style:italic;'>N/A</td>
+<td><div class='sql-code'>Sakthi Sugars Limited is a premier Indian sugar manufacturer. Its operational hierarchy follows: Company -&gt; Factory Unit (SNR, SGA, MOD) -&gt; Agricultural Command Division -&gt; Field Section -&gt; Village -&gt; Plot -&gt; Farmer (Ryot).</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>0.08s (82ms)</td>
+<td>2026-11-27 10:07:34</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-27 10:07:34 | Completed: 2026-11-27 10:07:35</td>
+<td>Total: 0.08s (82ms)
+Governance: 0.04s (44ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>12</td>
+<td class='q-cell'>total cane crushed for 2025</td>
+<td><div class='sql-code'>SELECT 
+    ROUND(SUM(W.NetWeight), 2) AS TotalCaneCrushedTonnes
+FROM dbo.mis_cms_weighment W
+WHERE W.wgt_season = 2025;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The **Total Cane Crushed Tonnes** for 2025 was **1,898,307.97 Tonnes**.
+
+**Data Summary**
+
+| Metric | Value |
+|---|---:|
+| **Total Cane Crushed Tonnes** | **1,898,307.97 Tonnes** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>3.42s (3420ms)</td>
+<td>2026-11-27 10:07:49</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-27 10:07:49 | Completed: 2026-11-27 10:07:53</td>
+<td>Total: 3.42s (3420ms)
+Understanding: 0.03s (33ms)
+Schema &amp; KB: 2.12s (2120ms)
+SQL Generation: 0.00s (0ms)
+SQL Validation: 0.06s (60ms)
+SQL Execution: 0.33s (332ms)
+Answer Generation: 0.00s (0ms)
+Visualization: 0.01s (6ms)
+History Save: 0.00s (0ms)
+Governance: 0.83s (827ms)
+Llm Tokens Generated: 0.00s (0ms)
+Llm Tokens Per Sec: 0.00s (0ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>13</td>
+<td class='q-cell'>total cane crushed for FY2025</td>
+<td><div class='sql-code'>SELECT 
+    ROUND(SUM(W.NetWeight), 2) AS TotalCaneCrushedTonnes
+FROM dbo.mis_cms_weighment W;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The **Total Cane Crushed Tonnes** for FY 2025-26 was **5,112,178.59 Tonnes**.
+
+**Data Summary**
+
+| Metric | Value |
+|---|---:|
+| **Total Cane Crushed Tonnes** | **5,112,178.59 Tonnes** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>0.42s (418ms)</td>
+<td>2026-11-27 10:08:08</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-27 10:08:08 | Completed: 2026-11-27 10:08:08</td>
+<td>Total: 0.42s (418ms)
+Understanding: 0.00s (4ms)
+Schema &amp; KB: 0.00s (0ms)
+SQL Generation: 0.00s (0ms)
+SQL Validation: 0.01s (5ms)
+SQL Execution: 0.35s (350ms)
+Answer Generation: 0.00s (0ms)
+Visualization: 0.00s (0ms)
+History Save: 0.00s (0ms)
+Governance: 0.01s (14ms)
+Llm Tokens Generated: 0.00s (0ms)
+Llm Tokens Per Sec: 0.00s (0ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+<tr>
+<td class='num-cell'>14</td>
+<td class='q-cell'>total cane crushed for FY2025 unit 1</td>
+<td><div class='sql-code'>SELECT 
+    ROUND(SUM(W.NetWeight), 2) AS TotalCaneCrushedTonnes
+FROM dbo.mis_cms_weighment W
+WHERE W.Location_cd = &#x27;SNR&#x27;;</div></td>
+<td><div class='sql-code'>**Executive Summary**
+
+The **Total Cane Crushed Tonnes** for FY 2025-26 was **3,009,954.48 Tonnes**.
+
+**Data Summary**
+
+| Metric | Value |
+|---|---:|
+| **Total Cane Crushed Tonnes** | **3,009,954.48 Tonnes** |</div></td>
+<td></td>
+<td><span class='badge badge-success'>success</span></td>
+<td class='latency'>0.51s (510ms)</td>
+<td>2026-11-27 10:08:29</td>
+<td>Model: qwen3.5:9B | Asked: 2026-11-27 10:08:29 | Completed: 2026-11-27 10:08:30</td>
+<td>Total: 0.51s (510ms)
+Understanding: 0.00s (2ms)
+Schema &amp; KB: 0.00s (0ms)
+SQL Generation: 0.00s (0ms)
+SQL Validation: 0.01s (5ms)
+SQL Execution: 0.40s (403ms)
+Answer Generation: 0.00s (1ms)
+Visualization: 0.00s (0ms)
+History Save: 0.00s (0ms)
+Governance: 0.04s (37ms)
+Llm Tokens Generated: 0.00s (0ms)
+Llm Tokens Per Sec: 0.00s (0ms)
+Model Loading: 0.00s (0ms)</td>
+</tr>
+</tbody></table></div>
+<div id='tab-Q1' class='sheet-div table-box' style='display:none;'>
+<table><thead><tr>
+<th>#</th>
+<th>Questions</th>
+<th>system generated query</th>
+<th>system generated answer</th>
+<th>actual query</th>
+<th>status</th>
+<th>latency</th>
+<th>Time Asked</th>
+<th>Remarks</th>
+<th>Process Latency Breakdown</th>
+</tr></thead><tbody>
+</tbody></table></div>
+<div id='tab-Q2' class='sheet-div table-box' style='display:none;'>
+<table><thead><tr>
+<th>#</th>
+<th>Questions</th>
+<th>system generated query</th>
+<th>system generated answer</th>
+<th>actual query</th>
+<th>status</th>
+<th>latency</th>
+<th>Time Asked</th>
+<th>Remarks</th>
+<th>Process Latency Breakdown</th>
+</tr></thead><tbody>
+</tbody></table></div>
+</body></html>

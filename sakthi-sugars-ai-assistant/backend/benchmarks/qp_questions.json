@@ -1,0 +1,492 @@
+[
+  {
+    "index": 1,
+    "sheet": "sheet1",
+    "row": 3,
+    "question": "Give the CANE Supplied for crushing - Registered and Un-registered for the Year ending 2026",
+    "remarks": ""
+  },
+  {
+    "index": 2,
+    "sheet": "sheet1",
+    "row": 4,
+    "question": "Give the split up of  in Nos.Small- Medium-Large Ryots - Cane extent and Cane Supplied - with the average Yield.-",
+    "remarks": ""
+  },
+  {
+    "index": 3,
+    "sheet": "sheet1",
+    "row": 5,
+    "question": "Give a Variety - Age- Yield Slab  for the FY - 3 units separately.",
+    "remarks": ""
+  },
+  {
+    "index": 4,
+    "sheet": "sheet1",
+    "row": 6,
+    "question": "Get me the Balance area of cane for the day .",
+    "remarks": ""
+  },
+  {
+    "index": 5,
+    "sheet": "sheet1",
+    "row": 7,
+    "question": "Get me the age of CANE - slabs in the Balance area of cane ,for the day.",
+    "remarks": ""
+  },
+  {
+    "index": 6,
+    "sheet": "sheet1",
+    "row": 8,
+    "question": "Get me the Large Ryots in Numbers , who have Drip facility at their disposal",
+    "remarks": ""
+  },
+  {
+    "index": 7,
+    "sheet": "sheet1",
+    "row": 9,
+    "question": "Get me the Small Ryots in Numbers , who do not have drips in their fields for irrigation",
+    "remarks": ""
+  },
+  {
+    "index": 8,
+    "sheet": "sheet1",
+    "row": 10,
+    "question": "Get me a figure of the current season , in numbers fields facilitating / prefered -Mechanised harvesting",
+    "remarks": ""
+  },
+  {
+    "index": 9,
+    "sheet": "sheet1",
+    "row": 11,
+    "question": "Get me the number of fields , where mechanised harvesting can be promotted >=4.5ft spacing ( thses are targeted )",
+    "remarks": ""
+  },
+  {
+    "index": 10,
+    "sheet": "sheet1",
+    "row": 12,
+    "question": "Get me sectionwise figures-FY - Cane Supplied-extent-avg Yield - 3 units",
+    "remarks": ""
+  },
+  {
+    "index": 11,
+    "sheet": "sheet1",
+    "row": 13,
+    "question": "List the ryots , who have not farmed with us, on and off say the registered with us 2 times and left for one time then back again",
+    "remarks": ""
+  },
+  {
+    "index": 12,
+    "sheet": "sheet1",
+    "row": 14,
+    "question": "List out the Ryots , who gave us consistenly high Yields  when ever they have registered and supplied us the cane, say more than 40T",
+    "remarks": "want to chcek"
+  },
+  {
+    "index": 13,
+    "sheet": "sheet1",
+    "row": 15,
+    "question": "List the top 3 variety of Sugar cane , planted -List it from 2010 to 2026",
+    "remarks": ""
+  },
+  {
+    "index": 14,
+    "sheet": "sheet1",
+    "row": 16,
+    "question": "Give me the past 5 years -(Financial Year)-Cane Supplied, Extent and the Yield of the 3 Units",
+    "remarks": ""
+  },
+  {
+    "index": 15,
+    "sheet": "sheet1",
+    "row": 19,
+    "question": "what is the crushing of selected date?",
+    "remarks": ""
+  },
+  {
+    "index": 16,
+    "sheet": "sheet1",
+    "row": 20,
+    "question": "crushing for a selected period or season",
+    "remarks": ""
+  },
+  {
+    "index": 17,
+    "sheet": "sheet1",
+    "row": 21,
+    "question": "distance wise cane crushed",
+    "remarks": ""
+  },
+  {
+    "index": 18,
+    "sheet": "sheet1",
+    "row": 22,
+    "question": "monthwise cane crushed",
+    "remarks": ""
+  },
+  {
+    "index": 19,
+    "sheet": "sheet1",
+    "row": 23,
+    "question": "divisionwise cane crushed",
+    "remarks": ""
+  },
+  {
+    "index": 20,
+    "sheet": "sheet1",
+    "row": 24,
+    "question": "varietywise cane crushed",
+    "remarks": ""
+  },
+  {
+    "index": 21,
+    "sheet": "sheet1",
+    "row": 25,
+    "question": "monthwise balance area",
+    "remarks": ""
+  },
+  {
+    "index": 22,
+    "sheet": "sheet1",
+    "row": 26,
+    "question": "divisionwise balance area",
+    "remarks": ""
+  },
+  {
+    "index": 23,
+    "sheet": "sheet1",
+    "row": 27,
+    "question": "plant ratoon breakup for the above analytics",
+    "remarks": ""
+  },
+  {
+    "index": 24,
+    "sheet": "sheet1",
+    "row": 28,
+    "question": "average yield",
+    "remarks": ""
+  },
+  {
+    "index": 25,
+    "sheet": "sheet1",
+    "row": 29,
+    "question": "factorywise average yield",
+    "remarks": ""
+  },
+  {
+    "index": 26,
+    "sheet": "sheet1",
+    "row": 30,
+    "question": "division/sectionwise average yield",
+    "remarks": ""
+  },
+  {
+    "index": 27,
+    "sheet": "sheet1",
+    "row": 31,
+    "question": "varietywise average yield",
+    "remarks": ""
+  },
+  {
+    "index": 28,
+    "sheet": "sheet1",
+    "row": 32,
+    "question": "monthwise average yield",
+    "remarks": ""
+  },
+  {
+    "index": 29,
+    "sheet": "sheet1",
+    "row": 33,
+    "question": "plant/ratoon wise average yield",
+    "remarks": ""
+  },
+  {
+    "index": 30,
+    "sheet": "sheet1",
+    "row": 34,
+    "question": "divisionwise rainfall for selected date/period",
+    "remarks": ""
+  },
+  {
+    "index": 31,
+    "sheet": "sheet1",
+    "row": 35,
+    "question": "rainfall comparison with previous year with selected date/period",
+    "remarks": ""
+  },
+  {
+    "index": 32,
+    "sheet": "sheet1",
+    "row": 36,
+    "question": "unitwise registration  extent",
+    "remarks": ""
+  },
+  {
+    "index": 33,
+    "sheet": "sheet1",
+    "row": 37,
+    "question": "registration comparison with previous years",
+    "remarks": ""
+  },
+  {
+    "index": 34,
+    "sheet": "sheet2",
+    "row": 2,
+    "question": "Build a matrix, which will comprise of the fresh Planting of cane in the 1 column and followed ratoons from revious planted canes-1,2,3,>4.",
+    "remarks": ""
+  },
+  {
+    "index": 35,
+    "sheet": "sheet2",
+    "row": 3,
+    "question": "Get me the ryots in numbers , who primarily concentrate on the Setts only than for crushing.",
+    "remarks": ""
+  },
+  {
+    "index": 36,
+    "sheet": "sheet2",
+    "row": 4,
+    "question": "Drop down the Yield , for the top 3 varieties since 2010 from the 3 units separately.",
+    "remarks": ""
+  },
+  {
+    "index": 37,
+    "sheet": "sheet2",
+    "row": 5,
+    "question": "List the Cane supplied extent during the below than normal rainfall years since 2010 .",
+    "remarks": ""
+  },
+  {
+    "index": 38,
+    "sheet": "sheet2",
+    "row": 6,
+    "question": "List outthe ryots, who have debts in their accounts , but exited completely out of sugar cane since 2010.",
+    "remarks": ""
+  },
+  {
+    "index": 39,
+    "sheet": "sheet2",
+    "row": 7,
+    "question": "List the ryot numbers , which have got the ryot name changed , since 2010.-Include the Ryot name, extent and suppli made until 2026",
+    "remarks": ""
+  },
+  {
+    "index": 40,
+    "sheet": "sheet2",
+    "row": 8,
+    "question": "List the ryots whom depend only on Borewell inside their farm for irigation purposes in Unit1",
+    "remarks": ""
+  },
+  {
+    "index": 41,
+    "sheet": "sheet3",
+    "row": 1,
+    "question": "Get me the number of small time ryots who have availed the Agriculture loans",
+    "remarks": ""
+  },
+  {
+    "index": 42,
+    "sheet": "sheet3",
+    "row": 2,
+    "question": "List out the Ryots who have made an exit from the sugar cane farming practice during the current year. ( 26-27)",
+    "remarks": ""
+  },
+  {
+    "index": 43,
+    "sheet": "sheet3",
+    "row": 3,
+    "question": "List out the ryots, who hold free land or more extent of land , which can be persuaded for Sugar cane farming .",
+    "remarks": ""
+  },
+  {
+    "index": 44,
+    "sheet": "sheet3",
+    "row": 4,
+    "question": "List out the Ryots who have been taking Loans , whenever they have got registered with us, for their fertilizer needs.",
+    "remarks": ""
+  },
+  {
+    "index": 45,
+    "sheet": "sheet3",
+    "row": 5,
+    "question": "List out the Ryots who drips and have been taking Loans , whenever they have got registered with us, for their fertilizer needs.",
+    "remarks": ""
+  },
+  {
+    "index": 46,
+    "sheet": "sheet3",
+    "row": 6,
+    "question": "List the ryots who availed the Subsidy for Bannana stem removal and Cane planted instead of BANANA.",
+    "remarks": ""
+  },
+  {
+    "index": 47,
+    "sheet": "sheet3",
+    "row": 7,
+    "question": "List out the ryots whom have not given the geo-coordinates of their plots",
+    "remarks": ""
+  },
+  {
+    "index": 48,
+    "sheet": "sheet3",
+    "row": 8,
+    "question": "List out the ryots who have not availed of any subsidy from SSL , during their tenure with us.",
+    "remarks": ""
+  },
+  {
+    "index": 49,
+    "sheet": "sheet4",
+    "row": 2,
+    "question": "List of Exit farmers ,with their Last season -Extent,Supply and Yield plus their  details of the three in the seasons they have been with us.",
+    "remarks": ""
+  },
+  {
+    "index": 50,
+    "sheet": "sheet4",
+    "row": 3,
+    "question": "With in the section , get me the best Villages - Extent /Supply and Yield wise.",
+    "remarks": ""
+  },
+  {
+    "index": 51,
+    "sheet": "sheet5",
+    "row": 2,
+    "question": "With in the section , get me the non-performing Villages - Extent /Supply and Yield wise.",
+    "remarks": ""
+  },
+  {
+    "index": 52,
+    "sheet": "sheet5",
+    "row": 3,
+    "question": "List out the exit farmers and the their Yields - FY 25/FY24/FY23.",
+    "remarks": "want to chcek"
+  },
+  {
+    "index": 53,
+    "sheet": "sheet5",
+    "row": 4,
+    "question": "List out the ryots with drips and been using Mechanical Harvesters ,to harvest for most of their seasons with us., with ext/sup and Avg Yield",
+    "remarks": ""
+  },
+  {
+    "index": 54,
+    "sheet": "sheet5",
+    "row": 5,
+    "question": "List out a table which shows the FY , Section Total extent, Total Supply , Avg Yield , the majorly planted Variety and the avg rainfall .",
+    "remarks": "average rainfal is not shown"
+  },
+  {
+    "index": 55,
+    "sheet": "sheet5",
+    "row": 6,
+    "question": "List the farmers who have done more than >50T for three consecutive seasons .",
+    "remarks": "total quantity will be shown"
+  },
+  {
+    "index": 56,
+    "sheet": "sheet5",
+    "row": 8,
+    "question": "list out the registered,UR,Broker cane crushed for selected date",
+    "remarks": ""
+  },
+  {
+    "index": 57,
+    "sheet": "sheet5",
+    "row": 9,
+    "question": "what is the average age of cane crushed for the selected date",
+    "remarks": "cane age shows none"
+  },
+  {
+    "index": 58,
+    "sheet": "sheet5",
+    "row": 10,
+    "question": "what is various ages of a selected variety of cane crushed  for selected date",
+    "remarks": "cane age shows none"
+  },
+  {
+    "index": 59,
+    "sheet": "sheet5",
+    "row": 11,
+    "question": "what is various ages of a selected variety of cane crushed  for selected period",
+    "remarks": ""
+  },
+  {
+    "index": 60,
+    "sheet": "sheet5",
+    "row": 12,
+    "question": "manual and machine harvest cane quantity",
+    "remarks": "machine only shows"
+  },
+  {
+    "index": 61,
+    "sheet": "sheet5",
+    "row": 13,
+    "question": "comparision of current year crushing with previous year crushing quantity",
+    "remarks": "2023 and 2024 only shown"
+  },
+  {
+    "index": 62,
+    "sheet": "sheet5",
+    "row": 14,
+    "question": "Balance area (closing area) of current date",
+    "remarks": ""
+  },
+  {
+    "index": 63,
+    "sheet": "sheet5",
+    "row": 15,
+    "question": "agewise balance area",
+    "remarks": "age wise not listed"
+  },
+  {
+    "index": 64,
+    "sheet": "sheet5",
+    "row": 16,
+    "question": "Balance area (closing area) of current date comparison with previous year same date",
+    "remarks": ""
+  },
+  {
+    "index": 65,
+    "sheet": "sheet5",
+    "row": 17,
+    "question": "available area for manual/machine cutting with age",
+    "remarks": "arachalur north specifies"
+  },
+  {
+    "index": 66,
+    "sheet": "sheet5",
+    "row": 18,
+    "question": "variety/age wise average yield",
+    "remarks": ""
+  },
+  {
+    "index": 67,
+    "sheet": "sheet5",
+    "row": 23,
+    "question": "rainfall for selected date / selected period",
+    "remarks": ""
+  },
+  {
+    "index": 68,
+    "sheet": "sheet5",
+    "row": 24,
+    "question": "registration ondate/todate",
+    "remarks": ""
+  },
+  {
+    "index": 69,
+    "sheet": "sheet5",
+    "row": 25,
+    "question": "registration ondate/todate for division/section/variety",
+    "remarks": ""
+  },
+  {
+    "index": 70,
+    "sheet": "sheet5",
+    "row": 26,
+    "question": "target vs acheivement - divisionwise/sectionwise for the period/season/FY",
+    "remarks": ""
+  }
+]

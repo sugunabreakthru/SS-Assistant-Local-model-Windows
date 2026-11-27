@@ -1,0 +1,379 @@
+# Sakthi Sugars AI Assistant - Synonym & Phrase Normalization Mapping
+version: "1.0.0"
+
+# Retrieval Action Verbs & Lead-In Phrases
+# All of these map to the canonical action: "RETRIEVE"
+retrieval_verbs:
+  canonical_action: "RETRIEVE"
+  synonyms:
+    - "give"
+    - "give me"
+    - "get"
+    - "get me"
+    - "provide"
+    - "provide me"
+    - "show"
+    - "show me"
+    - "list"
+    - "list out"
+    - "fetch"
+    - "fetch me"
+    - "retrieve"
+    - "display"
+    - "tell"
+    - "tell me"
+    - "need"
+    - "i need"
+    - "find"
+    - "what is"
+    - "what was"
+    - "what are"
+    - "what were"
+    - "how much is"
+    - "how much was"
+    - "how much"
+    - "how many"
+    - "can you give"
+    - "can you show"
+    - "can you provide"
+    - "please give"
+    - "please show"
+    - "please provide"
+
+# Comparison Keywords
+comparison_keywords:
+  canonical_action: "COMPARE"
+  synonyms:
+    - "compare"
+    - "comparison"
+    - "versus"
+    - "vs"
+    - "vs."
+    - "difference"
+    - "variance"
+    - "change"
+    - "growth"
+    - "growth rate"
+    - "year over year"
+    - "yoy"
+    - "month over month"
+    - "mom"
+    - "trend"
+    - "percentage"
+    - "percentage change"
+    - "percentage difference"
+    - "percentage share"
+    - "percent"
+    - "pct"
+    - "%"
+    - "percentage-wise"
+    - "percentagewise"
+    - "share"
+    - "proportion"
+    - "ratio"
+
+# Percentage & Ratio Keywords
+percentage_keywords:
+  canonical: "PERCENTAGE"
+  synonyms:
+    - "percentage"
+    - "percent"
+    - "%"
+    - "pct"
+    - "percentage-wise"
+    - "percentagewise"
+    - "percentage share"
+    - "percentage distribution"
+    - "percentage of"
+    - "share"
+    - "proportion"
+    - "ratio"
+
+# Metric Canonical Identifiers
+metric_synonyms:
+  CANE_CRUSHING:
+    canonical: "CANE_CRUSHING"
+    display_name: "Cane Crushing"
+    table: "dbo.mis_cms_weighment"
+    column: "NetWeight"
+    unit: "Tonnes"
+    synonyms:
+      - "cane crushing"
+      - "crushing"
+      - "crushed cane"
+      - "cane crushed"
+      - "total crushing"
+      - "crush quantity"
+      - "daily crushing"
+      - "performance"
+      - "overall performance"
+      - "performance of all units"
+      - "factory performance"
+      - "overall crushing"
+      - "total crushing across all units"
+
+  CANE_SUPPLY:
+    canonical: "CANE_SUPPLY"
+    display_name: "Cane Supply"
+    table: "dbo.mis_cms_weighment"
+    column: "NetWeight"
+    unit: "Tonnes"
+    synonyms:
+      - "cane supply"
+      - "cane supplied"
+      - "supplied cane"
+      - "factory supply"
+      - "cane receipts"
+      - "total cane supplied"
+
+  YIELD:
+    canonical: "AVERAGE_YIELD"
+    display_name: "Average Yield"
+    table: "dbo.MIS_CMS_Plotwise_Supply"
+    expression: "SUM(Crushed_Qty) / NULLIF(SUM(Extent), 0)"
+    unit: "Tonnes/Acre"
+    synonyms:
+      - "yield"
+      - "average yield"
+      - "avg yield"
+      - "tonnes per acre"
+      - "cane yield"
+      - "plot yield"
+
+  REGISTERED_EXTENT:
+    canonical: "REGISTERED_EXTENT"
+    display_name: "Registered Extent"
+    table: "dbo.MIS_CMS_Registration"
+    column: "Extent"
+    unit: "Acres"
+    synonyms:
+      - "registration"
+      - "registered area"
+      - "registered extent"
+      - "cane registration"
+      - "extent"
+      - "acreage"
+      - "registered acreage"
+      - "planted area"
+      - "season-wise registration"
+      - "season wise registration"
+      - "registration data"
+      - "farmer registration data"
+      - "registration for all units"
+
+  BALANCE_AREA:
+    canonical: "BALANCE_AREA"
+    display_name: "Balance Area (Standing Crop)"
+    table: "dbo.MIS_CMS_Registration"
+    column: "Extent"
+    unit: "Acres"
+    synonyms:
+      - "balance area"
+      - "bal area"
+      - "standing crop"
+      - "standing crop area"
+      - "unharvested area"
+      - "balance extent"
+      - "bal_extent"
+
+  FARMER_COUNT:
+    canonical: "FARMER_COUNT"
+    display_name: "Farmer Count"
+    table: "dbo.MIS_CMS_FARMER_COUNT_DATA1"
+    column: "closing_nos"
+    unit: "Farmers"
+    synonyms:
+      - "farmer count"
+      - "ryot count"
+      - "number of farmers"
+      - "number of ryots"
+      - "registered farmers"
+      - "active farmers"
+      - "closing farmers"
+
+  RAINFALL:
+    canonical: "RAINFALL"
+    display_name: "Rainfall"
+    table: "dbo.MIS_Rainfall_data"
+    column: "Rainfallcms"
+    unit: "Centimeters"
+    synonyms:
+      - "rainfall"
+      - "rain"
+      - "precipitation"
+      - "rain data"
+      - "monthly rain"
+
+  SUGAR_RECOVERY_RATE:
+    canonical: "SUGAR_RECOVERY_RATE"
+    display_name: "Sugar Recovery Rate"
+    source: "Knowledge Base (Annual Report)"
+    unit: "%"
+    synonyms:
+      - "recovery rate"
+      - "sugar recovery"
+      - "recovery %"
+      - "sugar recovery %"
+      - "recovery percent"
+      - "sugar recovery percent"
+      - "recovery percentage"
+      - "sugar recovery percentage"
+      - "recovery rate percentage"
+      - "recovery"
+
+  LARGE_RYOTS_WITH_DRIP:
+    canonical: "LARGE_RYOTS_WITH_DRIP"
+    display_name: "Large Ryots With Drip"
+    table: "dbo.MIS_CMS_Registration"
+    column: "RyotM_UID"
+    unit: "Ryots"
+    synonyms:
+      - "large ryots with drip"
+      - "large ryots in numbers who have drip facility at their disposal"
+      - "large ryots in numbers who have drip facility"
+      - "large ryots with drip facility"
+      - "large ryots with drip irrigation"
+      - "large farmers with drip"
+      - "large farmers having drip"
+      - "large ryots having drip"
+      - "drip percentage"
+      - "drip %"
+      - "drip adoption percentage"
+      - "percentage of drip"
+      - "percentage of farmers with drip"
+      - "percentage of ryots with drip"
+
+  LARGE_RYOTS_WITHOUT_DRIP:
+    canonical: "LARGE_RYOTS_WITHOUT_DRIP"
+    display_name: "Large Ryots Without Drip"
+    table: "dbo.MIS_CMS_Registration"
+    column: "RyotM_UID"
+    unit: "Ryots"
+    synonyms:
+      - "large ryots without drip"
+      - "large ryots with no drip"
+      - "large ryots who do not have drip"
+      - "large ryots in numbers who do not have drip"
+      - "large farmers without drip"
+
+# Dimension Synonyms
+dimension_synonyms:
+  DIVISION:
+    synonyms:
+      - "division"
+      - "division-wise"
+      - "divisionwise"
+      - "by division"
+      - "division wise"
+      - "divisions"
+
+  SECTION:
+    synonyms:
+      - "section"
+      - "section-wise"
+      - "sectionwise"
+      - "by section"
+      - "section wise"
+      - "sections"
+
+  UNIT:
+    synonyms:
+      - "unit"
+      - "unit-wise"
+      - "unitwise"
+      - "by unit"
+      - "factory"
+      - "factories"
+      - "factory unit"
+      - "factory units"
+      - "3 units"
+      - "all 3 units"
+      - "three units"
+      - "the three units"
+      - "the 3 units"
+      - "across units"
+      - "all units"
+      - "all factories"
+      - "across all units"
+      - "across all factories"
+      - "across factories"
+      - "unit-wise comparison across all units"
+      - "unit-wise comparison"
+      - "unitwise comparison"
+      - "combined units"
+
+  SEASON:
+    synonyms:
+      - "season"
+      - "season-wise"
+      - "seasonwise"
+      - "by season"
+      - "crushing season"
+
+  FINANCIAL_YEAR:
+    synonyms:
+      - "financial year"
+      - "fy"
+      - "fy-wise"
+      - "financial year wise"
+      - "by financial year"
+
+  MONTH:
+    synonyms:
+      - "month"
+      - "month-wise"
+      - "monthwise"
+      - "by month"
+      - "monthly"
+
+  VARIETY:
+    synonyms:
+      - "variety"
+      - "variety-wise"
+      - "varietywise"
+      - "by variety"
+      - "cane variety"
+
+  CROP_TYPE:
+    synonyms:
+      - "crop type"
+      - "plant ratoon"
+      - "plant/ratoon"
+      - "plant vs ratoon"
+      - "by crop type"
+
+  IRRIGATION:
+    synonyms:
+      - "drip"
+      - "drip facility"
+      - "drip irrigation"
+      - "irrigation"
+      - "irrigation type"
+      - "bore well"
+      - "open well"
+
+  FARMER_HOLDING:
+    synonyms:
+      - "holding"
+      - "farmer holding"
+      - "ryot holding"
+      - "holding category"
+      - "small ryots"
+      - "medium ryots"
+      - "large ryots"
+      - "small farmers"
+      - "medium farmers"
+      - "large farmers"
+
+  PERCENTAGE:
+    synonyms:
+      - "percentage"
+      - "percentage-wise"
+      - "percentagewise"
+      - "percent"
+      - "%"
+      - "pct"
+      - "percentage share"
+      - "percentage distribution"
+      - "share"
+      - "proportion"

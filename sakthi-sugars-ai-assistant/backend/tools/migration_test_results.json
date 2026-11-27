@@ -1,0 +1,87 @@
+{
+  "Test 1: Model Connection": {
+    "status": "PASSED",
+    "details": {
+      "status": "healthy",
+      "provider": "ollama",
+      "server_available": true,
+      "ollama_base_url": "http://172.16.15.50:11434",
+      "openai_base_url": "http://172.16.15.50:11434/v1",
+      "model_configured": "qwen3.5:9b-mlx",
+      "model_available": true,
+      "available_models": [
+        "qwen3.5:9B",
+        "s1-mini:latest",
+        "qwen2.5vl:7b",
+        "qwen3:8b",
+        "qllama/bge-reranker-large:latest",
+        "bge-m3:latest"
+      ],
+      "api_response_status": "ok",
+      "inference_working": true,
+      "test_latency_ms": 1232.92,
+      "timeouts": {
+        "connection_timeout_seconds": 15.0,
+        "generation_timeout_seconds": 180.0
+      },
+      "messages": {
+        "server": "Ollama server is reachable and responding.",
+        "model": "Model 'qwen3.5:9B' is available on the internal Ollama server.",
+        "inference": "PONG"
+      }
+    },
+    "elapsed_seconds": 1.48
+  },
+  "Test 2: Simple SQL": {
+    "status": "PASSED",
+    "question": "What is the total registered extent?",
+    "sql": "SELECT ROUND(SUM(Extent), 2) AS Total_Registered_Extent FROM dbo.MIS_CMS_Registration;",
+    "row_count": 1,
+    "answer": "**Executive Summary**\n\n**Total Registered Extent** is **165,283.46 Acres**.\n\n**Data Summary**\n\n| Metric | Value |\n|---|---:|\n| **Total Registered Extent** | **165,283.46 Acres** |",
+    "elapsed_seconds": 56.02
+  },
+  "Test 3: Plant Crop in SNR": {
+    "status": "PASSED",
+    "question": "What is the Plant crop registered extent in SNR?",
+    "sql": "SELECT \n    SUM(CASE WHEN PlantRatoon LIKE 'P%' THEN Extent ELSE 0 END) AS Plant_Crop_Registered_Extent_Acres\nFROM dbo.MIS_CMS_Registration\nWHERE location_cd = 'SNR' AND PlantRatoon LIKE 'P%';",
+    "row_count": 1,
+    "answer": "**Executive Summary**\n\n**Plant Crop Registered Extent Acres** is **27,695.39 Acres**.\n\n**Data Summary**\n\n| Metric | Value |\n|---|---:|\n| **Plant Crop Registered Extent Acres** | **27,695.39 Acres** |",
+    "elapsed_seconds": 66.01
+  },
+  "Test 4: Financial Year": {
+    "status": "PASSED",
+    "question": "Show monthly registration for FY 2026-27.",
+    "sql": "SELECT YEAR(RegisteredDate) AS Year, MONTH(RegisteredDate) AS Month, ROUND(SUM(Extent), 2) AS Total_Extent FROM dbo.MIS_CMS_Registration WHERE RegisteredDate >= '2026-04-01' AND RegisteredDate < '2027-04-01' GROUP BY YEAR(RegisteredDate), MONTH(RegisteredDate) ORDER BY Year, Month;",
+    "row_count": 6,
+    "answer": "**Executive Summary**\n\nMonthly registration for FY 2026-27 totaled exactly 19,388.68 across six records, with June 2026 recording the highest extent of 4,097.17 and May 2026 showing the lowest at 3,903.19. The top five months collectively account for 96.90% of the total volume, averaging 3,231.45 per year based on the current season data through September 10, 2026.\n\n**Data Summary**\n\n| Year | Month | Total_Extent |\n| --- | --- | --- |\n| 2026 | 4 | 4,020.96 |\n| 2026 | 5 | 3,903.19 |\n| 2026 | 6 | 4,097.17 |\n| 2026 | 7 | 3,427.43 |\n| 2026 | 8 | 3,339.59 |\n| 2026 | 9 | 600.34 |\n| **Total** | - | **19,388.68** |",
+    "elapsed_seconds": 115.27
+  },
+  "Test 5: Average Yield": {
+    "status": "PASSED",
+    "question": "What is the average yield for FY 2026-27?",
+    "sql": "SELECT SUM(Crushed_Qty) AS Total_Crushed_Qty, SUM(Extent) AS Total_Extent, ROUND(SUM(Crushed_Qty) / NULLIF(SUM(Extent), 0), 2) AS Average_Yield FROM dbo.MIS_CMS_Plotwise_Supply WHERE PlotOverDate >= '2026-04-01' AND PlotOverDate < '2027-04-01';",
+    "row_count": 1,
+    "answer": "**Executive Summary**\n\n**Total Crushed Qty**: 716,415.48, **Total Extent**: 18,861.73, **Average Yield**: 37.98.\n\n**Data Summary**\n\n| Total_Crushed_Qty | Total_Extent | Average_Yield |\n| --- | --- | --- |\n| 716,415.48 | 18,861.73 | 37.98 |",
+    "elapsed_seconds": 80.47
+  },
+  "Test 6: November 2025 Balance Area": {
+    "status": "PASSED",
+    "question": "Show the November 2025 balance area.",
+    "sql": "SELECT Location_cd, SUM(Bal_extent) AS Total_Bal_Extent \nFROM dbo.MIS_CMS_MD_Registration_Review \nWHERE YEAR(Reg_Month) = 2025 AND MONTH(Reg_Month) = 11 \nAND Rep_date = (SELECT MAX(Rep_date) FROM dbo.MIS_CMS_MD_Registration_Review WHERE YEAR(Reg_Month) = 2025 AND MONTH(Reg_Month) = 11) \nGROUP BY Location_cd;",
+    "row_count": 3,
+    "answer": "**Executive Summary**\n\nAs of November 2025, the total balance area across all locations stands at 38,672.58 hectares, with Sakthinagar (SNR) holding the largest share at 19,003.58 hectares and Modakurichi (MOD) recording the lowest at 7,242.90 hectares. The remaining balance is distributed between Sivaganga (SGA) at 12,426.10 hectares, resulting in an average balance extent of 12,890.86 hectares per location.\n\n**Data Summary**\n\n| Location_cd | Total_Bal_Extent |\n| --- | --- |\n| MOD | 7,242.90 |\n| SGA | 12,426.10 |\n| SNR | 19,003.58 |\n| **Total** | **38,672.58** |",
+    "elapsed_seconds": 109.84
+  },
+  "Test 7: Unknown Column Handling": {
+    "status": "PASSED",
+    "question": "Calculate the total soil_fertility_index across all farmers in Unit 1.",
+    "sql": null,
+    "answer": "Schema verification required: The requested column 'soil_fertility_index' does not exist in the database schema. Available verified columns are: soiltype, varietycode, varietyname, PlantRatoon, PlantSpacing, PlantSystem, SpecialType, trail, nursery, intercrop, irrigation, divcd, division, sectcd, section, vil_cd, village, taluk from dbo.MIS_CMS_Registration and Company_cd, Location_cd, Rep_date, FY_Code, Monname, Bal_extent, Reg_Month from dbo.MIS_CMS_MD_Registration_Review.",
+    "elapsed_seconds": 70.79
+  },
+  "Test 8: Security Validation": {
+    "status": "PASSED",
+    "update_rejected": true,
+    "delete_rejected": true
+  }
+}
