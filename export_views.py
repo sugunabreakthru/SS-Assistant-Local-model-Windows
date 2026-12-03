@@ -7,12 +7,13 @@ import openpyxl
 from pathlib import Path
 
 def export_views(xlsx_path_str: str = r"C:\Users\abcom\Desktop\verification document.xlsx"):
+    root_dir = Path(__file__).resolve().parent
     path = Path(xlsx_path_str)
     if not path.exists():
-        path = Path(r"C:\Users\abcom\Desktop\SS-Groq-API\verification document.xlsx")
+        path = root_dir / "verification document.xlsx"
     
     wb = openpyxl.load_workbook(path, data_only=True)
-    out_dir = Path(r"C:\Users\abcom\Desktop\SS-Groq-API")
+    out_dir = root_dir
 
     # CSV Exports
     for sname in wb.sheetnames:
